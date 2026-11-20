@@ -28,7 +28,7 @@
   :focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:2px}
 
   /* ---------- SPLASH ---------- */
-  .splash{position:relative;min-height:86vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .splash{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
   .contours{position:absolute;inset:0;z-index:0;pointer-events:none;
     background-image:url('contours.png');background-size:cover;background-position:center;opacity:.85}
   .splash .inner{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:6vh 32px;width:100%}
@@ -51,29 +51,37 @@
   .scroll-cue{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--ink-faint);font-size:13px;font-style:italic;letter-spacing:.04em;z-index:1}
   .scroll-cue .arrow{display:block;margin:8px auto 0;width:18px;height:18px;border-right:2px solid var(--ink-faint);border-bottom:2px solid var(--ink-faint);transform:rotate(45deg);opacity:.55}
 
-  /* ---------- WANDERINGS (peek) ---------- */
-  .wanderings{max-width:660px;margin:0 auto;padding:6vh 32px 16vh}
-  .section-head{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald);font-weight:600;margin:0 0 20px}
-  .entry-stub{padding:26px 0;border-top:1px solid var(--line)}
-  .entry-stub .meta{font-size:12.5px;letter-spacing:.04em;color:var(--ink-faint);margin:0 0 8px;font-weight:500}
-  .entry-stub .place{color:var(--clay);font-weight:600}
-  .entry-stub .place::before{content:"◆ ";font-size:9px;vertical-align:1.5px}
-  .entry-stub h2{margin:0 0 8px;font-size:23px;font-weight:600;line-height:1.18}
-  .entry-stub p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
-  .entry-stub .seelink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-style:italic;color:var(--pc,var(--emerald));font-weight:500;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;border-bottom:1px solid transparent}
-  .entry-stub .seelink:hover{border-bottom-color:currentColor}
-  .entry-stub .seelink::before{content:"◆";font-size:9px}
+  /* ---------- WANDERINGS (compact index) ---------- */
+  .wanderings{max-width:720px;margin:0 auto;padding:1vh 24px 14vh}
+  .section-head{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald);font-weight:600;margin:0 0 6px}
+  .wanderings .idx-sub{margin:0 0 20px;font-size:14px;font-style:italic;color:var(--ink-faint)}
+  /* compact, tappable rows — the writing as a quiet index under the map */
+  .entry-row{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;
+    padding:15px 14px;border:0;border-top:1px solid var(--line);background:none;
+    font-family:inherit;cursor:pointer;color:inherit;transition:background .14s ease;border-radius:8px}
+  .entry-row:last-child{border-bottom:1px solid var(--line)}
+  .entry-row:hover,.entry-row:focus-visible,.entry-row.lit{background:rgba(251,250,243,.72)}
+  .entry-row .rdot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--pc,var(--emerald));
+    box-shadow:0 0 0 1px rgba(31,61,46,.25);transform:translateY(2px);transition:transform .14s ease}
+  .entry-row:hover .rdot,.entry-row.lit .rdot{transform:translateY(2px) scale(1.35)}
+  .entry-row .rmain{flex:1 1 auto;min-width:0}
+  .entry-row .rtitle{font-size:18px;font-weight:600;line-height:1.25;color:var(--ink)}
+  .entry-row .rplace{display:block;margin-top:2px;font-size:13px;color:var(--ink-faint)}
+  .entry-row .rdate{flex:none;font-size:12.5px;font-style:italic;color:var(--ink-faint);white-space:nowrap}
+  @media (max-width:560px){
+    .entry-row .rdate{display:none}
+    .entry-row{padding:14px 10px}
+  }
 
   /* ---------- Shared map section ---------- */
   .mapzone{max-width:1080px;margin:0 auto;padding:2vh 24px 4vh}
   .mapzone .mlabel{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald);font-weight:600;margin:0 0 4px}
   .mapzone .msub{margin:0 0 18px;font-size:14.5px;font-style:italic;color:var(--ink-soft)}
   .styleswitch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-  .styleswitch .ss-label{font-size:12px;color:var(--ink-faint);font-style:italic;margin-right:4px}
-  .styleswitch button{font-family:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;background:rgba(251,250,243,.7);color:var(--ink-soft);cursor:pointer;transition:all .15s}
+  .styleswitch button{font-family:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);border-radius:20px;background:rgba(251,250,243,.7);color:var(--ink-soft);cursor:pointer;transition:all .15s}
   .styleswitch button:hover{background:#fff}
   .styleswitch button.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
-  #map{height:min(64vh,560px);border-radius:12px;overflow:hidden;background:#eae4d3;box-shadow:0 10px 40px rgba(31,61,46,.18);border:1px solid var(--line)}
+  #map{height:min(74vh,680px);border-radius:14px;overflow:hidden;background:#eae4d3;box-shadow:0 14px 48px rgba(31,61,46,.2);border:1px solid var(--line)}
   .maplibregl-ctrl-attrib{font-size:10px;background:rgba(251,250,243,.85)!important;font-family:system-ui,sans-serif}
   .maplibregl-ctrl-group{background:var(--cloud);border:1px solid var(--line)!important;box-shadow:none!important}
   .pin{cursor:pointer;transition:transform .18s ease}
@@ -126,7 +134,6 @@
     .ev-switch{flex-wrap:nowrap;gap:4px;left:10px;right:10px;top:10px}
     .ev-switch button{flex:1;padding:5px 4px;font-size:11px}
     .styleswitch{flex-wrap:nowrap;gap:5px}
-    .styleswitch .ss-label{display:none}
     .styleswitch button{flex:1;padding:5px 6px;font-size:12px;white-space:nowrap;text-align:center}
   }
 </style>
@@ -157,21 +164,17 @@
 
   <section class="mapzone" aria-label="Map of all wanderings">
     <p class="mlabel">Everywhere (so far)</p>
-    <p class="msub">Every place, and the thread between them. Tap a pin to open what came there.</p>
+    <p class="msub">Every place, and the thread between them. Tap a pin to read what came there.</p>
     <div class="styleswitch" id="styleswitch" aria-label="Map style">
-      <span class="ss-label">map style:</span>
-      <button data-style="streets" class="on">Streets</button>
-      <button data-style="basic">Basic</button>
-      <button data-style="bright">Bright</button>
-      <button data-style="dataviz">Clean</button>
+      <button data-style="streets" class="on">Map</button>
       <button data-style="satellite">Satellite</button>
-      <button data-style="hybrid">Hybrid</button>
     </div>
     <div id="map" role="region" aria-label="Topographic map of all wandering locations"></div>
   </section>
 
   <section class="wanderings" aria-label="Noticings">
     <p class="section-head">Noticings</p>
+    <p class="idx-sub">Or find your way through the list. Newest first.</p>
     <div id="entryList"></div>
   </section>
 
@@ -188,10 +191,8 @@
       </div>
       <div class="ev-map"><div id="emap" role="region" aria-label="Map focused on this entry's place"></div>
         <div class="styleswitch ev-switch" id="evStyleswitch" aria-label="Map style">
-          <button data-style="streets">Streets</button>
-          <button data-style="basic">Basic</button>
+          <button data-style="streets">Map</button>
           <button data-style="satellite">Satellite</button>
-          <button data-style="hybrid">Hybrid</button>
         </div>
       </div>
     </div>
@@ -209,8 +210,9 @@ const MT_STYLES={
   satellite:"satellite",
   hybrid:"hybrid"
 };
+// only two styles are offered to readers now; collapse any older saved value
 let MT_CURRENT = localStorage_getSafe("andares_mapstyle") || "streets";
-if(!MT_STYLES[MT_CURRENT]) MT_CURRENT="streets";
+if(MT_CURRENT!=="satellite") MT_CURRENT="streets";
 function MT_STYLE(){return "https://api.maptiler.com/maps/"+MT_STYLES[MT_CURRENT]+"/style.json?key="+MT_KEY;}
 function localStorage_getSafe(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function localStorage_setSafe(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
@@ -334,13 +336,15 @@ function closeEntry(){
 
 function renderEntryList(){
   const wrap=document.getElementById("entryList");
-  wrap.innerHTML=entries.map(e=>{
+  // compact index rows, newest first (highest order first)
+  const rows=entries.slice().sort((a,b)=>(b.order||0)-(a.order||0));
+  wrap.innerHTML=rows.map(e=>{
     const c=e.color||"var(--emerald)";
-    const teaser=e.teaser?('<p>'+e.teaser+'</p>'):'';
-    return '<article class="entry-stub" style="--pc:'+c+'">'+
-      '<p class="meta"><span class="place">'+e.place+'</span> · '+e.date+'</p>'+
-      '<h2>'+e.title+'</h2>'+teaser+
-      '<button class="seelink" data-id="'+e.id+'">read</button></article>';
+    return '<button class="entry-row" data-id="'+e.id+'" style="--pc:'+c+'">'+
+      '<span class="rdot" aria-hidden="true"></span>'+
+      '<span class="rmain"><span class="rtitle">'+e.title+'</span>'+
+      '<span class="rplace">'+e.place+'</span></span>'+
+      '<span class="rdate">'+e.date+'</span></button>';
   }).join("");
 }
 
@@ -387,6 +391,15 @@ function init(){
           "circle-color":["get","color"],
           "circle-radius":8,
           "circle-stroke-width":3,"circle-stroke-color":"#fbfaf3"
+        }});
+    }
+    // highlight ring that appears over whichever point the index is hovering
+    if(!map.getLayer("pt-hi")){
+      map.addLayer({id:"pt-hi",type:"circle",source:"entries",
+        filter:["==",["get","id"],"__none__"],
+        paint:{
+          "circle-radius":14,"circle-color":"rgba(0,0,0,0)",
+          "circle-stroke-width":3,"circle-stroke-color":["get","color"],"circle-stroke-opacity":.9
         }});
     }
     // title labels so each uncovered point announces itself as an entry
@@ -465,6 +478,9 @@ function init(){
     map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");
     map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");
   });
+  // hovering a pin lights its row in the index below
+  map.on("mouseenter","pts",ev=>{const id=ev.features[0]&&ev.features[0].properties.id;if(id)litRow(id,true);});
+  map.on("mouseleave","pts",()=>{document.querySelectorAll(".entry-row.lit").forEach(r=>r.classList.remove("lit"));});
 
   // style switcher
   document.querySelectorAll("#styleswitch button").forEach(btn=>{
@@ -480,10 +496,27 @@ function init(){
     });
   });
 
-  // entry list "read" buttons open the entry view (by id)
-  document.querySelectorAll(".seelink").forEach(btn=>{
-    btn.addEventListener("click",()=>openEntry(btn.dataset.id));
+  // compact index rows open the entry view (event delegation) + link to the map
+  const entryListEl=document.getElementById("entryList");
+  entryListEl.addEventListener("click",ev=>{
+    const row=ev.target.closest(".entry-row");
+    if(row&&row.dataset.id)openEntry(row.dataset.id);
   });
+  // hovering a row lifts its pin label on the map
+  function setMapHighlight(id){
+    try{ map.setFilter("pt-hi",["==",["get","id"],id||"__none__"]); }catch(e){}
+  }
+  entryListEl.addEventListener("mouseover",ev=>{
+    const row=ev.target.closest(".entry-row"); if(row)setMapHighlight(row.dataset.id);
+  });
+  entryListEl.addEventListener("mouseout",ev=>{
+    const row=ev.target.closest(".entry-row"); if(row)setMapHighlight(null);
+  });
+  // hovering a pin lights its row in the index
+  function litRow(id,on){
+    const r=entryListEl.querySelector('.entry-row[data-id="'+id+'"]');
+    if(r)r.classList.toggle("lit",on);
+  }
   document.getElementById("evBack").addEventListener("click",closeEntry);
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEntry();});
 
